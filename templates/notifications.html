@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<h1>Notifications</h1>{% for n in notifications %}<div class="notice"><p>{{ n.message }}</p><small>{{ n.created_at.strftime('%d %b %Y %H:%M') }}</small></div>{% else %}<p>You have no notifications.</p>{% endfor %}{% endblock %}

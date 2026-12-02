@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}New print order · PrintDrop{% endblock %}{% block content %}
+<div class="form-card wide"><h1>Upload a document</h1><p class="muted">Supported: PDF, DOCX, DOC, PNG and JPG. Maximum 25 MB. Word page count is an estimate; verify the preview before printing.</p>
+<form method="post" enctype="multipart/form-data"><label>Select document<input type="file" name="document" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" required></label>
+<div class="grid2"><label>Print colour<select name="color_mode"><option value="bw">Black & white</option><option value="color">Colour</option></select></label><label>Paper sides<select name="sides"><option value="single">Single-sided</option><option value="double">Double-sided</option></select></label>
+<label>Copies<input type="number" name="copies" min="1" max="100" value="1"></label><label>Binding<select name="binding"><option value="none">No binding</option><option value="staple">Staple</option><option value="spiral">Spiral binding</option><option value="hard_cover">Hard cover</option></select></label></div>
+<label>Instructions (optional)<textarea name="notes" rows="3" placeholder="Any special instructions..."></textarea></label><button class="btn">Calculate quote & create order</button></form></div>{% endblock %}

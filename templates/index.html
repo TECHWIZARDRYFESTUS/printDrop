@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><div><span class="eyebrow">SMART PRINTING • ZERO-QUEUE WORKFLOW</span><h1>Send your documents.<br><em>Skip the queue.</em></h1>
+<p>Upload your file, choose print settings, receive a quote and collect your completed documents using a pickup PIN.</p>
+<a class="btn" href="{{ url_for('upload_order') }}">Start a print order</a> <a class="btn secondary" href="{{ url_for('qr_code') }}">Download shop QR</a></div>
+<div class="hero-card"><div class="step">01 <b>Upload</b><small>PDF, Word or image</small></div><div class="step">02 <b>Choose & quote</b><small>Copies, colour, sides, binding</small></div><div class="step">03 <b>Pay & collect</b><small>Track order with your PIN</small></div></div></section>
+<section class="features"><article><h3>Fast uploads</h3><p>Submit your documents from a phone or computer.</p></article><article><h3>Clear pricing</h3><p>See an estimated price before you confirm your order.</p></article><article><h3>Smart pickup</h3><p>Use your order number and four-digit pickup PIN.</p></article></section>
+{% endblock %}

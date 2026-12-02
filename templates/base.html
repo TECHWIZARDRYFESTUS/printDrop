@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{{ shop_name }}{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><nav class="nav"><a class="brand" href="{{ url_for('index') }}">PrintDrop</a><div class="navlinks">
+<a href="{{ url_for('upload_order') }}">Print a document</a>{% if current_user.is_authenticated %}
+<a href="{{ url_for('my_orders') }}">My orders</a><a href="{{ url_for('notifications') }}">Notifications</a>
+{% if current_user.role in ['admin','owner','staff'] %}<a href="{{ url_for('dashboard') }}">Shop dashboard</a><a href="{{ url_for('inventory') }}">Inventory</a>{% endif %}
+<a href="{{ url_for('logout') }}">Sign out</a>{% else %}<a href="{{ url_for('login') }}">Sign in</a><a href="{{ url_for('register') }}">Create account</a>{% endif %}
+</div></nav><main class="container">
+{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}</main><footer>© {{ shop_name }} · Secure document handling · {{ currency }}</footer></body></html>
