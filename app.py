@@ -1,3 +1,16 @@
+from flask import Flask
+import os
+
+app = Flask(__name__)
+
+# Configure upload folder
+app.config["UPLOAD_FOLDER"] = os.environ.get(
+    "UPLOAD_FOLDER",
+    "/var/data/uploads"
+)
+
+# Create upload directory
+os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 import os, secrets
 from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, flash, send_from_directory, abort, jsonify
