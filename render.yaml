@@ -3,7 +3,7 @@ services:
     name: printdrop
     runtime: python
     buildCommand: pip install -r requirements.txt
-    startCommand:fask --app app init-db && gunicorn app:app
+    startCommand:python -m flask --app app init-db && gunicorn app:app
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
